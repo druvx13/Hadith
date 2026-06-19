@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9 Books of Hadith — 九大圣训集</title>
+<meta name="description" content="Browse 40,943 hadiths from the 9 canonical collections: Sahih al-Bukhari, Sahih Muslim, Sunan Abi Dawud, Jami' al-Tirmidhi, Sunan al-Nasa'i, Sunan Ibn Majah, Muwatta Malik, Musnad Ahmad, Sunan al-Darimi. Arabic with English translation.">
+<style>
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f9f6f1;color:#2c1810;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none}
+input,select{font:inherit}
+
+/* ===== FONTS ===== */
+@font-face{font-family:'Amiri';src:url('https://fonts.gstatic.com/s/amiri/v27/J7aRnpd8CGxBHqUpvrIw74NL.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Amiri';src:url('https://fonts.gstatic.com/s/amiri/v27/J7acnpd8CGxBHp2VkZY4xJ9CGyAa.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+.ar{font-family:'Amiri','Traditional Arabic','Times New Roman',serif}
+
+/* ===== BACKGROUND PATTERN ===== */
+body::before{content:'';position:fixed;inset:0;z-index:-1;background-color:#f9f6f1;background-image:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23b8943e' fill-opacity='0.03'%3E%3Cpath d='M50 50c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10s-10-4.477-10-10 4.477-10 10-10zM10 10c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10S0 25.523 0 20s4.477-10 10-10zm10 8c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8zm40 40c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8z' /%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+
+/* ===== HEADER ===== */
+.hdr{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(176,136,48,0.2);box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.hdr-in{max-width:1440px;margin:0 auto;padding:0 16px;height:56px;display:flex;align-items:center;gap:10px}
+.logo-btn{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.logo-btn:hover{opacity:.85}
+.logo-ico{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#c4953a,#8b6914);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(139,105,20,0.3);color:#fff;font-size:14px}
+.logo-txt{display:none}
+@media(min-width:560px){.logo-txt{display:block}.logo-txt h1{font-size:13px;font-weight:700;color:#5c3d1a;line-height:1.15}.logo-txt span{font-size:10px;color:#8b6b3d}}
+.search-wrap{flex:1;max-width:480px;margin:0 auto}
+.search-box{position:relative;width:100%}
+.search-box svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:#aaa;pointer-events:none}
+.search-box input{width:100%;height:36px;padding:0 32px 0 36px;border-radius:999px;border:1px solid #d4b87a;background:rgba(255,255,255,0.8);color:#2c1810;font-size:13px;outline:none;transition:all .2s}
+.search-box input:focus{background:#fff;border-color:#b08830;box-shadow:0 0 0 3px rgba(176,136,48,0.12)}
+.search-box input::placeholder{color:#b0a080}
+.search-x{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#999;font-size:16px}
+.search-x:hover{background:rgba(0,0,0,.06)}
+.search-info{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);font-size:10px;color:#8b6b3d;white-space:nowrap}
+.hdr-stats{display:none;gap:6px;flex-shrink:0}
+@media(min-width:768px){.hdr-stats{display:flex}}
+.hdr-stat{padding:3px 8px;border-radius:999px;font-size:10px;font-weight:600;background:#f5edd8;color:#7c5a2e;border:1px solid #e8d5b5}
+.menu-btn{width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#5c3d1a;flex-shrink:0}
+.menu-btn:hover{background:rgba(0,0,0,.05)}
+@media(min-width:1024px){.menu-btn{display:none}}
+
+/* ===== BOOK SELECTOR ===== */
+.book-bar{background:#fff;border-bottom:1px solid rgba(176,136,48,0.12)}
+.book-bar-in{max-width:1440px;margin:0 auto;padding:8px 16px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.book-bar-in::-webkit-scrollbar{display:none}
+.book-tabs{display:flex;gap:6px}
+.book-tab{padding:6px 14px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid transparent;background:#f5edd8;color:#7c5a2e;transition:all .15s;display:flex;align-items:center;gap:5px}
+.book-tab:hover{background:#eeddab;border-color:#d4b87a}
+.book-tab.active{background:linear-gradient(135deg,#c4953a,#a07820);color:#fff;border-color:#8b6914;box-shadow:0 2px 6px rgba(139,105,20,0.25)}
+.book-tab .cnt{font-size:9px;opacity:.7;font-weight:400}
+.book-tab svg{width:12px;height:12px}
+
+/* ===== LAYOUT ===== */
+.layout{flex:1;display:flex;max-width:1440px;margin:0 auto;width:100%}
+
+/* ===== SIDEBAR ===== */
+.sb-overlay{position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:90;opacity:0;visibility:hidden;transition:all .25s}
+.sb-overlay.open{opacity:1;visibility:visible}
+.sidebar{width:280px;flex-shrink:0;position:sticky;top:56px;height:calc(100vh - 56px);background:#fff;border-right:1px solid rgba(176,136,48,0.12);display:flex;flex-direction:column;overflow:hidden}
+@media(max-width:1023px){.sidebar{position:fixed;top:0;left:0;height:100vh;z-index:95;transform:translateX(-100%);transition:transform .25s ease;box-shadow:4px 0 20px rgba(0,0,0,.1)}.sidebar.open{transform:translateX(0)}}
+.sb-head{padding:12px 14px;border-bottom:1px solid rgba(176,136,48,0.1)}
+.sb-head h2{font-size:11px;font-weight:700;color:#7c5a2e;text-transform:uppercase;letter-spacing:.07em;display:flex;align-items:center;gap:5px}
+.sb-head h2 svg{width:13px;height:13px}
+.sb-head p{font-size:10px;color:#999;margin-top:2px}
+.sb-filt{padding:6px 10px}
+.sb-filt input{width:100%;height:28px;padding:0 8px;border-radius:6px;border:1px solid #e8d5b5;font-size:11px;outline:none;background:#fff;color:#2c1810;transition:border-color .2s}
+.sb-filt input:focus{border-color:#b08830}
+.sb-list{flex:1;overflow-y:auto;padding:2px 6px 12px;scrollbar-width:thin;scrollbar-color:#d4b87a transparent}
+.sb-list::-webkit-scrollbar{width:3px}
+.sb-list::-webkit-scrollbar-thumb{background:#d4b87a;border-radius:20px}
+
+/* Chapter item */
+.ci{width:100%;text-align:left;padding:7px 8px;border-radius:8px;margin-bottom:1px;display:flex;align-items:flex-start;gap:8px;transition:all .12s;border:1px solid transparent}
+.ci:hover{background:rgba(200,168,80,0.07)}
+.ci.active{background:rgba(200,168,80,0.14);border-color:rgba(176,136,48,0.2)}
+.ci-n{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;margin-top:1px;background:#f5edd8;color:#8b6b3d;transition:all .12s}
+.ci.active .ci-n{background:#b08830;color:#fff}
+.ci:hover .ci-n{background:#e8d5b5}
+.ci-body{flex:1;min-width:0}
+.ci-en{font-size:12px;font-weight:500;color:#2c1810;line-height:1.25}
+.ci-ar{font-size:11px;color:#7c5a2e;text-align:right;line-height:1.4;margin-top:1px}
+.ci-c{display:inline-flex;align-items:center;gap:2px;margin-top:2px;padding:0 5px;border-radius:99px;font-size:9px;background:#faf5ec;color:#8b6b3d}
+
+/* ===== MAIN ===== */
+.main{flex:1;min-width:0}
+.content{max-width:740px;margin:0 auto;padding:20px 16px}
+
+/* Breadcrumb */
+.bc{display:flex;align-items:center;gap:4px;font-size:11px;color:#8b6b3d;margin-bottom:10px;flex-wrap:wrap}
+.bc button{color:#8b6b3d;transition:color .12s}
+.bc button:hover{color:#5c3d1a}
+.bc .sep{color:#ccc;margin:0 2px}
+
+/* ===== LOADING ===== */
+.ld{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;color:#b08830}
+.spinner{width:36px;height:36px;border:3px solid rgba(176,136,48,0.15);border-top-color:#b08830;border-radius:50%;animation:spin .7s linear infinite;margin-bottom:12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ld p{font-size:13px;color:#999}
+
+/* ===== HOME / BOOK CARDS ===== */
+.book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:8px}
+.book-card{background:#fff;border:1px solid rgba(176,136,48,0.12);border-radius:14px;overflow:hidden;transition:all .2s;cursor:pointer}
+.book-card:hover{box-shadow:0 6px 20px rgba(0,0,0,.06);border-color:rgba(176,136,48,0.25);transform:translateY(-1px)}
+.book-card-top{padding:16px 18px;background:linear-gradient(135deg,#faf5ec,#f3e8d0);border-bottom:1px solid rgba(176,136,48,0.1)}
+.book-card-top .bc-title{font-size:16px;font-weight:700;color:#3d2208}
+.book-card-top .bc-ar{font-size:14px;color:#7c5a2e;margin-top:2px}
+.book-card-top .bc-author{font-size:11px;color:#8b6b3d;margin-top:4px}
+.book-card-stats{display:flex;gap:16px;padding:10px 18px}
+.book-card-stats div{text-align:center;flex:1}
+.book-card-stats .val{font-size:16px;font-weight:700;color:#3d2208}
+.book-card-stats .lbl{font-size:8px;text-transform:uppercase;letter-spacing:.06em;color:#aaa;margin-top:1px}
+.book-card-bar{height:3px;background:linear-gradient(90deg,#c4953a,#e8c84a,#c4953a)}
+
+/* ===== CHAPTER VIEW HEADER ===== */
+.ch-hdr{background:linear-gradient(135deg,#faf5ec,#f0e4ca);border:1px solid rgba(176,136,48,0.2);border-radius:12px;padding:16px;margin-bottom:16px}
+.ch-hdr .top{display:flex;align-items:flex-start;gap:12px}
+.ch-hdr-n{width:40px;height:40px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,#c4953a,#8b6914);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;box-shadow:0 2px 8px rgba(139,105,20,.2)}
+.ch-hdr-b h2{font-size:18px;font-weight:700;color:#3d2208}
+.ch-hdr-b .ar-t{font-size:16px;color:#7c5a2e;margin-top:3px}
+.ch-hdr-badge{display:inline-flex;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:600;margin-top:6px;background:rgba(255,255,255,.6);color:#7c5a2e;border:1px solid rgba(176,136,48,.15)}
+
+/* ===== HADITH CARD ===== */
+.hc{background:#fff;border:1px solid rgba(176,136,48,0.1);border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.02);margin-bottom:12px;transition:box-shadow .15s}
+.hc:hover{box-shadow:0 3px 10px rgba(0,0,0,.04)}
+.hc-head{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:linear-gradient(90deg,#faf5ec,#f5ecd8);border-bottom:1px solid rgba(176,136,48,.08);flex-wrap:wrap;gap:4px}
+.hc-l{display:flex;align-items:center;gap:5px}
+.hc-l svg{width:13px;height:13px;color:#b08830}
+.hc-num{font-size:10px;font-weight:700;color:#7c5a2e;text-transform:uppercase;letter-spacing:.05em}
+.hc-id{font-size:9px;color:#bbb;background:rgba(255,255,255,.5);padding:1px 6px;border-radius:99px}
+.hc-bk{font-size:9px;color:#a08050;background:rgba(176,136,48,.08);padding:1px 6px;border-radius:99px}
+.hc-ar{padding:14px 18px;border-bottom:1px dashed rgba(176,136,48,.12)}
+.hc-ar p{font-size:20px;line-height:2.3;color:#1a1008;text-align:right;direction:rtl}
+.hc-en{padding:12px 18px}
+.hc-narr{font-size:12px;font-weight:600;color:#7c5a2e;margin-bottom:4px;display:flex;align-items:flex-start;gap:4px}
+.hc-narr .dia{color:#c4953a;font-size:9px;margin-top:3px;flex-shrink:0}
+.hc-txt{font-size:12px;line-height:1.85;color:#4a3828;font-family:Georgia,'Times New Roman',serif}
+
+/* ===== SEARCH ===== */
+.sh h2{font-size:18px;font-weight:700;color:#3d2208}
+.sh p{font-size:12px;color:#999;margin-top:1px;margin-bottom:12px}
+
+/* ===== EMPTY ===== */
+.empty{text-align:center;padding:50px 20px;color:#b0a090}
+.empty svg{width:40px;height:40px;margin:0 auto 10px;opacity:.25}
+.empty p{font-size:12px}
+
+/* ===== SCROLL TO TOP ===== */
+.st{position:fixed;bottom:20px;right:20px;z-index:80;width:38px;height:38px;border-radius:50%;background:#b08830;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(139,105,20,.3);opacity:0;visibility:hidden;transition:all .25s}
+.st.show{opacity:1;visibility:visible}
+.st:hover{background:#8b6914}
+.st svg{width:16px;height:16px}
+
+/* ===== FOOTER ===== */
+.ftr{border-top:1px solid rgba(176,136,48,.12);background:rgba(255,255,255,.4);margin-top:auto}
+.ftr-in{max-width:1440px;margin:0 auto;padding:10px 16px;text-align:center}
+.ftr p{font-size:10px;color:#a09080}
+
+/* ===== ANIM ===== */
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.fade{animation:fadeIn .25s ease}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:480px){
+  .hc-ar p{font-size:17px;line-height:2.1}
+  .ch-hdr-b h2{font-size:16px}
+  .book-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-in">
+    <button class="menu-btn" id="menuBtn" title="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <button class="logo-btn" id="logoBtn">
+      <div class="logo-ico">&#9734;</div>
+      <div class="logo-txt"><h1>9 Books of Hadith</h1><span class="ar">&#1575;&#1604;&#1581;&#1583;&#1610;&#1579; &#1575;&#1604;&#1578;&#1587;&#1593;&#1577;</span></div>
+    </button>
+    <div class="search-wrap">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="sInput" placeholder="Search all 40,943 hadiths..." dir="auto" autocomplete="off">
+        <button class="search-x" id="sClear" style="display:none">&times;</button>
+        <div class="search-info" id="sInfo" style="display:none"></div>
+      </div>
+    </div>
+    <div class="hdr-stats">
+      <span class="hdr-stat" id="hStatBooks"></span>
+      <span class="hdr-stat" id="hStatCh"></span>
+      <span class="hdr-stat" id="hStatAh"></span>
+    </div>
+  </div>
+</header>
+
+<!-- BOOK TABS -->
+<nav class="book-bar" id="bookBar" style="display:none">
+  <div class="book-bar-in">
+    <div class="book-tabs" id="bookTabs"></div>
+  </div>
+</nav>
+
+<!-- SIDEBAR OVERLAY -->
+<div class="sb-overlay" id="sbOv"></div>
+
+<!-- LAYOUT -->
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-head">
+      <h2>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        <span id="sbTitle">Chapters</span>
+      </h2>
+      <p id="sbCount"></p>
+    </div>
+    <div class="sb-filt">
+      <input type="text" id="chFilter" placeholder="Filter chapters..." dir="auto">
+    </div>
+    <div class="sb-list" id="sbList"></div>
+  </aside>
+  <main class="main">
+    <div class="content" id="mc"></div>
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer class="ftr">
+  <div class="ftr-in"><p>The 9 Canonical Books of Hadith &middot; 40,943 Hadiths &middot; Arabic &amp; English</p></div>
+</footer>
+
+<!-- SCROLL TO TOP -->
+<button class="st" id="scrollTop" title="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- DATA (tiny index loads first) -->
+<script src="data-index.js"></script>
+
+<!-- APP -->
+<script>
+(function(){
+"use strict";
+
+// ===== STATE =====
+var S = {
+  view: "home",      // home | book | chapter | search
+  bookIdx: -1,        // index into DB.books
+  chapterId: null,
+  sidebarOpen: false,
+  loadedBooks: {},    // code -> true
+  searchCache: null   // all hadiths across loaded books
+};
+
+// ===== DOM =====
+function $(id){ return document.getElementById(id); }
+var mc = $("mc"), sInput = $("sInput"), sClear = $("sClear"), sInfo = $("sInfo");
+var chFilter = $("chFilter"), sbList = $("sbList"), sidebar = $("sidebar");
+var sbOv = $("sbOv"), stBtn = $("scrollTop"), bookBar = $("bookBar"), bookTabs = $("bookTabs");
+
+// ===== HELPERS =====
+function esc(s){ var d=document.createElement("div"); d.textContent=s; return d.innerHTML; }
+function curBook(){ return S.bookIdx >= 0 ? DB.books[S.bookIdx] : null; }
+
+// Build book icon SVG (different for each)
+var bookIcons = [
+  // bukhari
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 3h20"/><path d="M12 3v18"/></svg>',
+  // muslim
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>',
+  // abudawud
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>',
+  // tirmidhi
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></svg>',
+  // nasai
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+  // ibnmajah
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>',
+  // malik
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
+  // ahmed
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>',
+  // darimi
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>'
+];
+
+function getBookIcon(idx){ return bookIcons[idx % bookIcons.length] || bookIcons[0]; }
+
+// ===== LOAD BOOK HADITHS =====
+function loadBookHadiths(code, cb) {
+  if (DB_BOOKS[code]) { cb(); return; }
+  var sc = document.createElement("script");
+  sc.src = "data-" + code + ".js";
+  sc.onload = function(){ S.loadedBooks[code] = true; cb(); };
+  sc.onerror = function(){ mc.innerHTML = '<div class="empty"><p>Failed to load book data. Please refresh.</p></div>'; };
+  document.head.appendChild(sc);
+}
+
+// ===== GET HADITHS FOR CHAPTER =====
+function getChapterHadiths(bookCode, chId) {
+  var arr = DB_BOOKS[bookCode] || [];
+  var res = [];
+  for (var i = 0; i < arr.length; i++) {
+    if (arr[i][2] === chId) res.push(arr[i]);
+  }
+  res.sort(function(a,b){ return a[1] - b[1]; });
+  return res;
+}
+
+// ===== RENDER SIDEBAR =====
+function renderSidebar(filter) {
+  var b = curBook();
+  if (!b) { sbList.innerHTML = '<div class="empty"><p>Select a book</p></div>'; return; }
+  var f = (filter||"").trim().toLowerCase();
+  var h = "";
+  for (var i = 0; i < b.ch.length; i++) {
+    var ch = b.ch[i]; // [id, ar, en]
+    var cnt = b.cc[String(ch[0])] || 0;
+    if (f && ch[2].toLowerCase().indexOf(f) === -1 && ch[1].indexOf(f) === -1) continue;
+    var act = S.chapterId === ch[0] ? " active" : "";
+    h += '<button class="ci'+act+'" data-ch="'+ch[0]+'">'
+      + '<span class="ci-n">'+ch[0]+'</span>'
+      + '<div class="ci-body">'
+      + '<div class="ci-en">'+esc(ch[2])+'</div>'
+      + '<div class="ci-ar ar" dir="rtl">'+esc(ch[1])+'</div>'
+      + '<span class="ci-c">'+cnt+'</span>'
+      + '</div></button>';
+  }
+  sbList.innerHTML = h;
+  $("sbTitle").textContent = "Chapters";
+  $("sbCount").textContent = b.ch.length + " chapters · " + b.n + " hadiths";
+}
+
+// ===== RENDER: HOME =====
+function renderHome() {
+  var h = '<div class="fade">';
+  // Book cards
+  h += '<div class="book-grid">';
+  for (var i = 0; i < DB.books.length; i++) {
+    var b = DB.books[i];
+    var totalCh = b.ch.length;
+    h += '<div class="book-card" data-bi="'+i+'">'
+      + '<div class="book-card-top">'
+      + '<div class="bc-title">'+esc(b.et)+'</div>'
+      + '<div class="bc-ar ar" dir="rtl">'+esc(b.at)+'</div>'
+      + '<div class="bc-author">'+esc(b.ea)+'</div>'
+      + '</div>'
+      + '<div class="book-card-stats">'
+      + '<div><div class="val">'+totalCh+'</div><div class="lbl">Chapters</div></div>'
+      + '<div><div class="val">'+b.n+'</div><div class="lbl">Hadiths</div></div>'
+      + '</div>'
+      + '<div class="book-card-bar"></div>'
+      + '</div>';
+  }
+  h += '</div></div>';
+  mc.innerHTML = h;
+
+  // Bind book card clicks
+  var cards = mc.querySelectorAll(".book-card");
+  for (var j = 0; j < cards.length; j++) {
+    cards[j].addEventListener("click", function(){
+      goToBook(parseInt(this.getAttribute("data-bi")));
+    });
+  }
+}
+
+// ===== RENDER: BOOK VIEW (chapters list) =====
+function renderBookView() {
+  var b = curBook();
+  if (!b) return;
+  var h = '<div class="fade">';
+  // Breadcrumb
+  h += '<div class="bc"><button id="bcHome">Home</button></div>';
+  // Book header
+  h += '<div class="ch-hdr" style="margin-bottom:16px"><div class="top">'
+    + '<div class="ch-hdr-n" style="font-size:20px">'+getBookIcon(S.bookIdx)+'</div>'
+    + '<div class="ch-hdr-b">'
+    + '<h2>'+esc(b.et)+'</h2>'
+    + '<p class="ar-t ar" dir="rtl">'+esc(b.at)+'</p>'
+    + '<span class="ch-hdr-badge">'+b.n+' hadiths in '+b.ch.length+' chapters</span>'
+    + '</div></div></div>';
+  // Chapter grid
+  h += '<div class="chapter-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px">';
+  for (var i = 0; i < b.ch.length; i++) {
+    var ch = b.ch[i];
+    var cnt = b.cc[String(ch[0])] || 0;
+    h += '<button class="book-card" style="border-radius:10px;cursor:pointer" data-ch="'+ch[0]+'">'
+      + '<div style="padding:10px 12px;display:flex;align-items:center;gap:8px">'
+      + '<span style="width:26px;height:26px;border-radius:50%;background:#f5edd8;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#8b6b3d;flex-shrink:0">'+ch[0]+'</span>'
+      + '<div style="min-width:0;flex:1">'
+      + '<div style="font-size:12px;font-weight:500;color:#2c1810;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(ch[2])+'</div>'
+      + '<div style="font-size:10px;color:#7c5a2e;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" class="ar" dir="rtl">'+esc(ch[1])+'</div>'
+      + '</div>'
+      + '<span style="padding:2px 6px;border-radius:99px;font-size:9px;font-weight:600;background:#f5edd8;color:#8b6b3d;flex-shrink:0">'+cnt+'</span>'
+      + '</div></button>';
+  }
+  h += '</div></div>';
+  mc.innerHTML = h;
+
+  $("bcHome").addEventListener("click", goHome);
+  var chBtns = mc.querySelectorAll("[data-ch]");
+  for (var j = 0; j < chBtns.length; j++) {
+    chBtns[j].addEventListener("click", function(){
+      goToChapter(parseInt(this.getAttribute("data-ch")));
+    });
+  }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// ===== RENDER: CHAPTER VIEW =====
+function renderChapterView(hadiths, showBook) {
+  var b = curBook();
+  var ch = null;
+  if (b) {
+    for (var i = 0; i < b.ch.length; i++) {
+      if (b.ch[i][0] === S.chapterId) { ch = b.ch[i]; break; }
+    }
+  }
+  var h = '<div class="fade">';
+  // Breadcrumb
+  h += '<div class="bc"><button id="bcHome">Home</button><span class="sep">&rsaquo;</span>';
+  if (b) h += '<button id="bcBook">'+esc(b.et)+'</button><span class="sep">&rsaquo;</span>';
+  h += '<span style="color:#5c3d1a;font-weight:500">'+(ch ? esc(ch[2]) : "")+'</span></div>';
+
+  // Chapter header
+  if (ch) {
+    h += '<div class="ch-hdr"><div class="top">'
+      + '<div class="ch-hdr-n">'+ch[0]+'</div>'
+      + '<div class="ch-hdr-b">'
+      + '<h2>'+esc(ch[2])+'</h2>'
+      + '<p class="ar-t ar" dir="rtl">'+esc(ch[1])+'</p>'
+      + '<span class="ch-hdr-badge">'+hadiths.length+' hadith'+(hadiths.length!==1?'s':'')+'</span>'
+      + '</div></div></div>';
+  }
+
+  // Hadith cards
+  if (hadiths.length === 0) {
+    h += '<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg><p>No hadiths found.</p></div>';
+  } else {
+    for (var j = 0; j < hadiths.length; j++) {
+      var hd = hadiths[j]; // [id, idInBook, chapterId, arabic, narrator, text]
+      h += '<div class="hc">';
+      h += '<div class="hc-head">';
+      h += '<div class="hc-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg><span class="hc-num">Hadith #'+hd[1]+'</span></div>';
+      if (showBook && b) h += '<span class="hc-bk">'+esc(b.et)+'</span>';
+      h += '<span class="hc-id">'+hd[0]+'</span>';
+      h += '</div>';
+      h += '<div class="hc-ar"><p class="ar">'+esc(hd[3])+'</p></div>';
+      h += '<div class="hc-en">';
+      if (hd[4]) h += '<p class="hc-narr"><span class="dia">&#9670;</span> '+esc(hd[4])+'</p>';
+      if (hd[5]) h += '<p class="hc-txt">'+esc(hd[5])+'</p>';
+      h += '</div></div>';
+    }
+  }
+  h += '</div>';
+  mc.innerHTML = h;
+
+  $("bcHome").addEventListener("click", goHome);
+  var bcBook = $("bcBook");
+  if (bcBook) bcBook.addEventListener("click", goToBookView);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// ===== RENDER: LOADING =====
+function renderLoading(msg) {
+  mc.innerHTML = '<div class="ld"><div class="spinner"></div><p>'+(msg||'Loading...')+'</p></div>';
+}
+
+// ===== NAVIGATION =====
+function goHome() {
+  S.view = "home"; S.bookIdx = -1; S.chapterId = null;
+  sInput.value = ""; sClear.style.display = "none"; sInfo.style.display = "none";
+  bookBar.style.display = "none";
+  renderSidebar();
+  renderHome();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function goToBook(idx) {
+  S.view = "book"; S.bookIdx = idx; S.chapterId = null;
+  sInput.value = ""; sClear.style.display = "none"; sInfo.style.display = "none";
+  renderBookTabs();
+  bookBar.style.display = "block";
+  renderSidebar(chFilter.value);
+  renderBookView();
+  closeSb();
+}
+
+function goToBookView() {
+  S.view = "book"; S.chapterId = null;
+  renderSidebar(chFilter.value);
+  renderBookView();
+}
+
+function goToChapter(chId) {
+  S.view = "chapter"; S.chapterId = chId;
+  var b = curBook();
+  if (!b) return;
+  renderSidebar(chFilter.value);
+  closeSb();
+
+  // Load hadiths for this book if needed
+  renderLoading("Loading hadiths...");
+  loadBookHadiths(b.c, function(){
+    var hadiths = getChapterHadiths(b.c, chId);
+    renderChapterView(hadiths, false);
+  });
+}
+
+// ===== SEARCH =====
+function doSearch(query) {
+  var q = query.toLowerCase().trim();
+  if (!q) { if (S.view === "search") goHome(); return; }
+
+  S.view = "search"; S.chapterId = null;
+  renderLoading("Searching across all books...");
+
+  // Load all books for search
+  var pending = [];
+  for (var i = 0; i < DB.books.length; i++) {
+    if (!DB_BOOKS[DB.books[i].c]) pending.push(DB.books[i].c);
+  }
+
+  if (pending.length === 0) {
+    finishSearch(q);
+  } else {
+    var loaded = 0;
+    var total = pending.length;
+    function onLoaded() {
+      loaded++;
+      if (loaded >= total) finishSearch(q);
+    }
+    for (var j = 0; j < pending.length; j++) {
+      (function(code){
+        loadBookHadiths(code, onLoaded);
+      })(pending[j]);
+    }
+  }
+}
+
+function finishSearch(q) {
+  var results = [];
+  for (var i = 0; i < DB.books.length; i++) {
+    var b = DB.books[i];
+    var arr = DB_BOOKS[b.c] || [];
+    for (var j = 0; j < arr.length; j++) {
+      var h = arr[j];
+      if (h[3].indexOf(q) !== -1 || h[4].toLowerCase().indexOf(q) !== -1 || h[5].toLowerCase().indexOf(q) !== -1) {
+        results.push({bk: i, h: h});
+      }
+    }
+  }
+
+  var h = '<div class="fade">';
+  h += '<div class="bc"><button id="bcHome">Home</button></div>';
+  h += '<div class="sh"><h2>Search Results</h2><p>'+results.length+' hadith'+(results.length!==1?'s':'')+' found across all books</p></div>';
+
+  // Limit to first 200 results for performance
+  var limit = Math.min(results.length, 200);
+  for (var k = 0; k < limit; k++) {
+    var r = results[k];
+    var bk = DB.books[r.bk];
+    var hd = r.h;
+    h += '<div class="hc">';
+    h += '<div class="hc-head">';
+    h += '<div class="hc-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg><span class="hc-num">Hadith #'+hd[1]+'</span></div>';
+    h += '<span class="hc-bk">'+esc(bk.et)+'</span>';
+    h += '<span class="hc-id">'+hd[0]+'</span>';
+    h += '</div>';
+    h += '<div class="hc-ar"><p class="ar">'+esc(hd[3])+'</p></div>';
+    h += '<div class="hc-en">';
+    if (hd[4]) h += '<p class="hc-narr"><span class="dia">&#9670;</span> '+esc(hd[4])+'</p>';
+    if (hd[5]) h += '<p class="hc-txt">'+esc(hd[5])+'</p>';
+    h += '</div></div>';
+  }
+
+  if (results.length > limit) {
+    h += '<div class="empty"><p>Showing first '+limit+' of '+results.length+' results. Narrow your search for more specific results.</p></div>';
+  }
+
+  h += '</div>';
+  mc.innerHTML = h;
+  $("bcHome").addEventListener("click", goHome);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+// ===== BOOK TABS =====
+function renderBookTabs() {
+  var h = '';
+  for (var i = 0; i < DB.books.length; i++) {
+    var b = DB.books[i];
+    var act = i === S.bookIdx ? " active" : "";
+    h += '<button class="book-tab'+act+'" data-bi="'+i+'">'
+      + getBookIcon(i)
+      + '<span>'+esc(b.et)+'</span>'
+      + '<span class="cnt">'+b.n+'</span>'
+      + '</button>';
+  }
+  bookTabs.innerHTML = h;
+  var tabs = bookTabs.querySelectorAll(".book-tab");
+  for (var j = 0; j < tabs.length; j++) {
+    tabs[j].addEventListener("click", function(){
+      goToBook(parseInt(this.getAttribute("data-bi")));
+    });
+  }
+}
+
+// ===== SIDEBAR =====
+function toggleSb(){ S.sidebarOpen=!S.sidebarOpen; sidebar.classList.toggle("open",S.sidebarOpen); sbOv.classList.toggle("open",S.sidebarOpen); }
+function closeSb(){ S.sidebarOpen=false; sidebar.classList.remove("open"); sbOv.classList.remove("open"); }
+
+// ===== SEARCH DEBOUNCE =====
+var sTimer = null;
+function onSearchInput() {
+  var val = sInput.value.trim();
+  sClear.style.display = val ? "flex" : "none";
+  if (sTimer) clearTimeout(sTimer);
+  if (!val) { sInfo.style.display = "none"; if (S.view==="search") goHome(); return; }
+  sTimer = setTimeout(function(){ doSearch(val); }, 500);
+}
+
+// ===== INIT =====
+function init() {
+  $("hStatBooks").textContent = DB.tb + " Books";
+  $("hStatCh").textContent = DB.tc + " Chapters";
+  $("hStatAh").textContent = DB.t.toLocaleString() + " Hadiths";
+  document.title = "9 Books of Hadith — " + DB.t.toLocaleString() + " Hadiths";
+
+  renderSidebar();
+  renderHome();
+
+  // Events
+  sInput.addEventListener("input", onSearchInput);
+  sClear.addEventListener("click", function(){ sInput.value=""; onSearchInput(); sInput.focus(); });
+  chFilter.addEventListener("input", function(){ renderSidebar(this.value); });
+  $("menuBtn").addEventListener("click", toggleSb);
+  sbOv.addEventListener("click", closeSb);
+  sbList.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-ch]");
+    if (btn) goToChapter(parseInt(btn.getAttribute("data-ch")));
+  });
+  $("logoBtn").addEventListener("click", goHome);
+  window.addEventListener("scroll", function(){ stBtn.classList.toggle("show", window.scrollY > 300); });
+  stBtn.addEventListener("click", function(){ window.scrollTo({top:0,behavior:"smooth"}); });
+}
+
+if (typeof DB !== "undefined" && DB.books) { init(); }
+else { document.addEventListener("DOMContentLoaded", function(){ if (typeof DB !== "undefined" && DB.books) init(); }); }
+})();
+</script>
+</body>
+</html>
